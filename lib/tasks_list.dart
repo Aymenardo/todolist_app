@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'models/task.dart';
-
-
+import 'widgets/task_item.dart';
 
 class TasksList extends StatelessWidget {
   const TasksList({
@@ -15,8 +14,8 @@ class TasksList extends StatelessWidget {
     return ListView.builder(
       itemCount: tasks.length,
       itemBuilder: (ctx, index) {
-      return Text(tasks[index].title);
-    },
+        return TaskItem(tasks[index]);
+      },
     );
   }
 }

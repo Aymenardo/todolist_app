@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:todolist_app/tasks_list.dart';
+import 'package:todolist_app/widgets/new_task.dart';
 
 import 'models/task.dart';
 
@@ -21,25 +23,43 @@ class _TasksState extends State<Tasks> {
     Task(
       title: 'Faire les courses',
       description: 'Acheter des provisions pour la semaine',
-      date: DateTime.now().subtract(Duration(days: 1)),
+      date: DateTime.now().subtract(const Duration(days: 1)),
       category: Category.shopping,
     ),
     Task(
       title: 'Rediger un CR',
       description: '',
-      date: DateTime.now().subtract(Duration(days: 2)),
+      date: DateTime.now().subtract(const Duration(days: 2)),
       category: Category.personal,
     ),
 // Add more tasks with descriptions as needed
   ];
 
+  void _openAddTaskOverlay() {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => const NewTask(),
+    );
+
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Flutter ToDoList'),
+        actions: [
+          IconButton(
+            onPressed: _openAddTaskOverlay,
+            icon: const Icon(Icons.add),
+          ),
+        ],
+      ),
+
       body: Column(
-        children: const [
-          Text('The title'),
-          Text('Tasks list...'),
+        children:  [
+          const Text('The title'),
+          Expanded(child: TasksList(tasks: _registeredTasks,)),
         ],
       ),
     );

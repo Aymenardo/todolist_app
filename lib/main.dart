@@ -5,7 +5,11 @@ import 'package:todolist_app/tasks.dart';
 void main() {
   runApp(
     MaterialApp(
-      home: Tasks(),
+      theme: ThemeData(
+        appBarTheme: const AppBarTheme(elevation: 0),
+        useMaterial3: true,
+      ),
+      home: const Tasks(),
     ),
   );
 }
