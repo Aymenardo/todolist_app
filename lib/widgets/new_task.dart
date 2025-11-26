@@ -20,6 +20,28 @@ class _NewTaskState extends State<NewTask>{
     _enteredTitle = inputValue;
   }
 
+  void _submitTaskData() {
+    if (_titleController.text.trim().isEmpty) {
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Erreur'),
+          content: const Text(
+              'Merci de saisir le titre de la tâche à ajouter dans la liste'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+              },
+              child: const Text('Okay'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -39,9 +61,7 @@ class _NewTaskState extends State<NewTask>{
           Row(
             children: [
               ElevatedButton(
-                onPressed: () {
-                  print(_titleController.text); // [cite: 304]
-                },
+                onPressed: _submitTaskData,
                 child: const Text('Save Task'), // [cite: 306]
               ),
             ],
